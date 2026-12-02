@@ -17,16 +17,23 @@ def janken():
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
 def janken_play():
-    # <input type="text" id="your_name" name="name">
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
-    # <input type="radio" id="hand_rock" value="rock" name="hand">
-    # <input type="radio" id="hand_scissor" value="scissor" name="hand">
-    # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # チェックが入っているときだけ "on" が入る（外れているときは None）
+    is_settai = request.form.get("is_settai")
+
+    if is_settai:
+        # 接待モード：後出しでもグーを出したことにして、CPUは必ず負ける手を出す
+        if not hand:
+            hand = "rock"
+        lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+        cpu = lose_hand[hand]
+    else:
+        # リストの中からランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
+
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
@@ -48,7 +55,6 @@ def janken_play():
                 result_message = "{}の負け".format(name)
         else:
             result_message = "後出しはダメです。"
-    # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
