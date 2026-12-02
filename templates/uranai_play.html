@@ -4,16 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>今日の運勢占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
-  <main>
+  <main class="rank-{{ rank }}{% if is_error %} error{% endif %}">
     <h1>占い結果</h1>
     {% if not is_error %}
-    <p>{{ name }}さん（{{ birthday }}生まれ）の今日の運勢</p>
+    <p class="who">{{ name }}さん（{{ birthday }}生まれ）の今日の運勢</p>
     {% endif %}
-    <p>運勢レベル：{{ rank }} / 5</p>
-    <p>{{ message }}</p>
-    <a href="/uranai">もう一度占う</a>
+    <p class="level">{{ rank }}<small> / 5</small></p>
+    <div class="meter">
+      {% for i in range(1, 6) %}
+      <span class="{% if i <= rank %}on{% endif %}"></span>
+      {% endfor %}
+    </div>
+    <p class="message">{{ message }}</p>
+    <a class="back" href="/uranai">もう一度占う</a>
   </main>
 </body>
 </html>
