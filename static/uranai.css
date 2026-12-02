@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  background: linear-gradient(160deg, #1b1340, #3b2a7a 55%, #8a5cc7);
+  color: #2b2540;
+}
+main {
+  width: min(420px, 92vw);
+  padding: 2rem 1.75rem;
+  background: #fffdf7;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.08em;
+}
+h1::before {
+  content: "🔮 ";
+}
+form p {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  color: #5a4c8a;
+}
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 2px solid #d9d1f2;
+  border-radius: 10px;
+  background: #fff;
+}
+input:focus {
+  outline: none;
+  border-color: #8a5cc7;
+}
+button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background: #6a43b8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:hover {
+  background: #573498;
+}
+.who {
+  font-size: 0.9rem;
+  color: #6d6488;
+  margin-bottom: 1rem;
+}
+.level {
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 1;
+}
+.level small {
+  font-size: 1rem;
+  color: #8a82a6;
+}
+.meter {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 0.9rem 0 1.2rem;
+}
+.meter span {
+  width: 38px;
+  height: 12px;
+  border-radius: 6px;
+  background: #e6e1f3;
+}
+.message {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #f3effc;
+  margin-bottom: 1.4rem;
+}
+.back {
+  color: #6a43b8;
+  font-weight: bold;
+  text-decoration: none;
+}
+/* 結果のレベルごとに色を変える */
+.rank-5 .level, .rank-5 .meter .on { color: #d4a017; background-color: #f2c94c; }
+.rank-4 .level, .rank-4 .meter .on { color: #2e9e5b; background-color: #6fcf97; }
+.rank-3 .level, .rank-3 .meter .on { color: #2d7fd3; background-color: #7db8f0; }
+.rank-2 .level, .rank-2 .meter .on { color: #e07b39; background-color: #f2a66b; }
+.rank-1 .level, .rank-1 .meter .on { color: #8a82a6; background-color: #b9b2cf; }
+.rank-5 .level, .rank-4 .level, .rank-3 .level, .rank-2 .level, .rank-1 .level {
+  background-color: transparent;
+}
+.error .message {
+  background: #fdecec;
+  color: #b23a3a;
+}
